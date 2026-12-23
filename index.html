@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5aa4e8">
+  <title>Acompanha SUS</title>
+  <link rel="icon" type="image/png" href="logo-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- tela de cadastro -->
+    <section class="auth-screen active" id="registerScreen">
+      <div class="decor-circle circle-left"></div>
+      <div class="decor-circle circle-right"></div>
+      <header class="brand">
+        <img class="brand-logo" src="logo.png" alt="Acompanha SUS · desde 2026">
+      </header>
+      <h1>Bem-vindo(a)!</h1>
+      <form class="auth-card" id="registerForm">
+        <label for="registerName">Nome completo</label>
+        <input id="registerName" name="name" type="text" placeholder="Digite seu nome completo" autocomplete="name" required>
+
+        <label for="registerEmail">E-mail</label>
+        <input id="registerEmail" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+
+        <label for="registerPassword">Senha</label>
+        <input id="registerPassword" name="password" type="password" minlength="6" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required>
+
+        <label class="professional-choice"><input type="checkbox" id="professionalChoice"> Sou profissional da saúde</label>
+        <div id="professionalRegisterFields" hidden>
+          <label for="professionalType">Profissão</label>
+          <select id="professionalType" name="professionalType">
+            <option value="Médico">Médico(a)</option>
+            <option value="Odontologista">Odontologista</option>
+          </select>
+          <label for="professionalRegistry" id="professionalRegistryLabel">CRM</label>
+          <input id="professionalRegistry" name="registry" type="text" placeholder="Digite seu CRM">
+        </div>
+        <div id="patientRegisterFields">
+          <label for="registerCpf">CPF</label>
+          <input id="registerCpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+        </div>
+
+        <button class="primary-button" type="submit">Registrar-se</button>
+        <p class="switch-text">Já tem uma conta? <button class="text-button" type="button" data-go="loginScreen">Faça o login</button></p>
+      </form>
+    </section>
+
+    <!-- tela de login -->
+    <section class="auth-screen" id="loginScreen">
+      <div class="decor-circle circle-left"></div>
+      <div class="decor-circle circle-right"></div>
+      <header class="brand">
+        <img class="brand-logo" src="logo.png" alt="Acompanha SUS · desde 2026">
+      </header>
+      <h1>Faça seu login</h1>
+      <form class="auth-card login-card" id="loginForm">
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+
+        <label for="loginPassword">Senha</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+
+        <button class="primary-button login-button" type="submit">Entrar</button>
+        <p class="forgot-text"><button class="text-button" type="button" id="forgotPassword">Esqueceu a senha?</button></p>
+        <p class="switch-text">Ainda não tem uma conta? <button class="text-button" type="button" data-go="registerScreen">Cadastre-se</button></p>
+        <p class="switch-text">É profissional da saúde? <button class="text-button" type="button" data-go="professionalLoginScreen">Acesse a área profissional</button></p>
+      </form>
+    </section>
+
+    <!-- login do profissional -->
+    <section class="auth-screen" id="professionalLoginScreen">
+      <div class="decor-circle circle-left"></div><div class="decor-circle circle-right"></div>
+      <header class="brand"><img class="brand-logo" src="logo.png" alt="Acompanha SUS · desde 2026"></header>
+      <h1>Área do profissional</h1>
+      <form class="auth-card login-card" id="professionalLoginForm">
+        <label for="professionalLoginName">Nome completo</label>
+        <input id="professionalLoginName" type="text" placeholder="Digite seu nome completo" required>
+        <label for="professionalLoginEmail">E-mail</label>
+        <input id="professionalLoginEmail" type="email" placeholder="seuemail@exemplo.com" required>
+        <label for="professionalLoginPassword">Senha</label>
+        <input id="professionalLoginPassword" type="password" placeholder="Digite sua senha" required>
+        <label for="professionalLoginRegistry" id="professionalLoginRegistryLabel">CRM / CRO</label>
+        <input id="professionalLoginRegistry" type="text" placeholder="Número de registro" required>
+        <button class="primary-button" type="submit">Entrar</button>
+        <p class="forgot-text"><button class="text-button" type="button" id="professionalForgotPassword">Esqueceu a senha?</button></p>
+        <p class="switch-text">Ainda não tem cadastro? <button class="text-button" type="button" data-go="registerScreen">Cadastre-se como profissional</button></p>
+        <p class="switch-text"><button class="text-button" type="button" data-go="loginScreen">Voltar ao login do paciente</button></p>
+      </form>
+    </section>
+
+    <!-- redefinição de senha (paciente e profissional) -->
+    <section class="auth-screen" id="resetPasswordScreen">
+      <div class="decor-circle circle-left"></div><div class="decor-circle circle-right"></div>
+      <header class="brand"><img class="brand-logo" src="logo.png" alt="Acompanha SUS · desde 2026"></header>
+      <h1>Redefinição de senha</h1>
+      <div class="auth-card login-card">
+        <div class="reset-steps" aria-hidden="true"><span class="on" id="resetBar1"></span><span id="resetBar2"></span></div>
+        <p class="reset-step-label" id="resetStepLabel">Passo 1 de 2 · Confirme seus dados</p>
+
+        <form id="resetVerifyForm" novalidate>
+          <p class="reset-hint">Informe o e-mail e o <span id="resetIdentifierHint">CPF</span> do cadastro salvo neste navegador.</p>
+          <label for="resetEmail">E-mail</label>
+          <input id="resetEmail" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+          <label for="resetIdentifier" id="resetIdentifierLabel">CPF</label>
+          <input id="resetIdentifier" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+          <button class="primary-button" type="submit">Continuar</button>
+        </form>
+
+        <form id="resetNewForm" hidden novalidate>
+          <p class="reset-hint">Dados confirmados! Defina sua nova senha.</p>
+          <label for="resetNewPassword">Nova senha</label>
+          <input id="resetNewPassword" type="password" minlength="6" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required>
+          <label for="resetConfirmPassword">Confirmar nova senha</label>
+          <input id="resetConfirmPassword" type="password" placeholder="Digite a nova senha novamente" autocomplete="new-password" required>
+          <button class="primary-button" type="submit">Redefinir senha</button>
+        </form>
+
+        <p class="switch-text"><button class="text-button" type="button" id="resetBackButton">Voltar</button></p>
+      </div>
+    </section>
+
+    <!-- home do profissional -->
+    <section class="app-screen" id="professionalHomeScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-back aria-label="Voltar">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <button class="profile-button" type="button" id="professionalProfileButton" aria-label="Perfil">●</button>
+      </header>
+      <div class="welcome-row">
+        <div><p class="eyebrow">ÁREA DO PROFISSIONAL DA SAÚDE</p><h1>Olá, <span id="professionalName">profissional</span>!</h1><p class="muted">Acompanhe sua rotina de atendimentos.</p></div>
+        <div class="avatar">✚</div>
+      </div>
+      <h2 class="section-title">Sua rotina</h2>
+      <div class="service-grid professional-grid">
+        <button class="service-card" type="button" data-professional-action="agenda"><span class="service-icon">▦</span><strong>Agenda</strong><small>Organize seus horários</small></button>
+        <button class="service-card" type="button" data-professional-action="patients"><span class="service-icon">♧</span><strong>Pacientes a serem atendidos</strong><small>Acompanhe seus atendimentos</small></button>
+        <button class="service-card" type="button" data-professional-action="tele"><span class="service-icon">▣</span><strong>Próximas teleconsultas</strong><small>Atendimentos on-line</small></button>
+        <button class="service-card" type="button" data-professional-action="prescriptions"><span class="service-icon">▤</span><strong>Receitas médicas assinadas</strong><small>Histórico de prescrições</small></button>
+      </div>
+      <section class="next-appointment"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Seu atendimento em um só lugar</h2><p>Consulte sua agenda e visualize os próximos pacientes.</p></div><button class="primary-button compact-button" type="button" data-professional-action="agenda">Ver agenda</button></section>
+      <button class="text-button professional-logout" id="professionalChangePassword">Alterar senha</button>
+      <button class="text-button professional-logout" id="professionalLogout">Sair da conta</button>
+      <p class="footer-note">Acompanha SUS · Área demonstrativa do profissional.</p>
+    </section>
+
+    <!-- perfil básico -->
+    <section class="app-screen inner-screen" id="profileScreen">
+      <header class="topbar"><button class="icon-button" type="button" data-back aria-label="Voltar">←</button><div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div><span class="topbar-spacer"></span></header>
+      <div class="page-heading"><p class="eyebrow">MINHA CONTA</p><h1>Meu perfil</h1><p class="muted">Informações básicas da sua conta.</p></div>
+      <div class="profile-details" id="profileDetails"></div>
+    </section>
+
+    <!-- páginas profissionais -->
+    <section class="app-screen inner-screen" id="professionalDetailScreen">
+      <header class="topbar"><button class="icon-button" type="button" data-go="professionalHomeScreen" aria-label="Voltar">←</button><div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div><span class="topbar-spacer"></span></header>
+      <div class="page-heading"><p class="eyebrow">ÁREA PROFISSIONAL</p><h1 id="professionalDetailTitle">Agenda</h1><p class="muted" id="professionalDetailSubtitle">Visualização demonstrativa.</p></div>
+      <button class="primary-button pro-add-button" type="button" id="proAddButton">+ Adicionar</button>
+      <div class="appointment-list" id="professionalDetailContent" aria-live="polite"></div>
+    </section>
+
+    <!-- home screen -->
+    <section class="app-screen" id="homeScreen">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <button class="profile-button" id="profileButton" aria-label="Perfil">●</button>
+      </header>
+
+      <aside class="side-menu" id="sideMenu">
+        <div class="menu-heading">Menu</div>
+        <button data-home-action="home">Início</button>
+        <button data-home-action="appointments">Minhas consultas</button>
+        <button data-home-action="tele">Teleconsulta</button>
+        <button data-home-action="exams">Meus exames</button>
+        <button data-home-action="recipes">Receitas médicas</button>
+        <button data-home-action="vaccines">Minhas vacinas</button>
+        <button data-home-action="medications">Medicamentos</button>
+        <button data-home-action="password">Alterar senha</button>
+        <button data-home-action="logout">Sair da conta</button>
+      </aside>
+
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">ÁREA DO PACIENTE</p>
+          <h1>Olá, <span id="patientName">paciente</span>!</h1>
+          <p class="muted">Como podemos cuidar de você hoje?</p>
+        </div>
+        <div class="avatar">☺</div>
+      </div>
+
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="homeSearch" placeholder="Pesquisar serviços...">
+        <span class="filter-icon" aria-hidden="true">☷</span>
+      </div>
+
+      <h2 class="section-title">Serviços</h2>
+      <div class="service-grid" id="serviceGrid">
+        <button class="service-card" data-service="Teleconsulta">
+          <span class="service-icon">▣</span><strong>Teleconsulta</strong><small>Atendimento on-line</small>
+        </button>
+        <button class="service-card" data-service="Consultas">
+          <span class="service-icon">♧</span><strong>Consultas</strong><small>Agende e acompanhe</small>
+        </button>
+        <button class="service-card" data-service="Meus exames">
+          <span class="service-icon">♡</span><strong>Meus exames</strong><small>Resultados e histórico</small>
+        </button>
+        <button class="service-card" data-service="Receitas médicas">
+          <span class="service-icon">▤</span><strong>Receitas médicas</strong><small>Suas prescrições</small>
+        </button>
+        <button class="service-card" data-service="Minhas vacinas">
+          <span class="service-icon">✳</span><strong>Minhas vacinas</strong><small>Carteira de vacinação</small>
+        </button>
+        <button class="service-card" data-service="Medicamentos">
+          <span class="service-icon">♙</span><strong>Medicamentos</strong><small>Tratamentos em uso</small>
+        </button>
+      </div>
+
+      <section class="next-appointment">
+        <div>
+          <p class="eyebrow">ACOMPANHAMENTO</p>
+          <h2>Cuide da sua saúde</h2>
+          <p>Organize suas consultas e acompanhe seus exames em um só lugar.</p>
+        </div>
+        <button class="primary-button compact-button" data-service="Consultas">Ver consultas</button>
+      </section>
+      <p class="footer-note">Acompanha SUS · Saúde e cuidado mais perto de você.</p>
+    </section>
+
+    <!-- agendamento de consulta -->
+    <section class="app-screen inner-screen" id="bookingScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <button class="profile-button" type="button" id="bookingProfileButton" aria-label="Perfil">●</button>
+      </header>
+
+      <div class="page-heading">
+        <p class="eyebrow">AGENDAMENTO</p>
+        <h1 id="bookingTitle">Agende sua consulta</h1>
+        <p class="muted">Escolha uma data e um horário disponíveis.</p>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doctor-avatar" aria-hidden="true">✚</div>
+        <div>
+          <strong id="bookingDoctor">Dr. Fulano</strong>
+          <span id="bookingSpecialty">Cardiologista</span>
+          <small id="bookingUnit">Unidade Básica de Saúde</small>
+        </div>
+      </div>
+
+      <section class="schedule-section" aria-labelledby="dateTitle">
+        <div class="section-heading-row">
+          <h2 id="dateTitle">Selecione uma data</h2>
+          <span class="availability-note">Datas demonstrativas</span>
+        </div>
+        <div class="date-list" id="dateList">
+          <button class="date-option selected" type="button" data-date="23 de setembro">
+            <strong>23</strong><span>SET</span><small>Quarta</small>
+          </button>
+          <button class="date-option" type="button" data-date="24 de setembro">
+            <strong>24</strong><span>SET</span><small>Quinta</small>
+          </button>
+          <button class="date-option" type="button" data-date="25 de setembro">
+            <strong>25</strong><span>SET</span><small>Sexta</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="schedule-section" aria-labelledby="timeTitle">
+        <div class="section-heading-row">
+          <h2 id="timeTitle">Horários disponíveis</h2>
+          <span class="availability-note">Selecione um horário</span>
+        </div>
+        <div class="time-grid" id="timeGrid">
+          <button class="time-option selected" type="button" data-time="11:00">11:00</button>
+          <button class="time-option" type="button" data-time="13:00">13:00</button>
+          <button class="time-option" type="button" data-time="15:00">15:00</button>
+          <button class="time-option" type="button" data-time="16:00">16:00</button>
+          <button class="time-option" type="button" data-time="18:00">18:00</button>
+        </div>
+      </section>
+
+      <div class="booking-actions">
+        <button class="secondary-button" type="button" data-go="homeScreen">Voltar</button>
+        <button class="primary-button" type="button" id="bookAppointmentButton">Agendar consulta</button>
+      </div>
+    </section>
+
+    <!--confirmação do agendamento -->
+    <section class="app-screen inner-screen confirmation-screen" id="confirmationScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="confirmation-content">
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <p class="eyebrow">TUDO CERTO!</p>
+        <h1 id="confirmTitle">Consulta agendada</h1>
+        <p class="confirmation-message">Sua consulta com <strong id="confirmDoctor">Dr. Fulano</strong> foi marcada para:</p>
+        <div class="confirmation-summary" id="confirmationSummary">
+          <strong id="confirmedDate">23 de setembro</strong>
+          <span id="confirmedTime">às 11:00</span>
+          <small id="confirmDetail">Cardiologista · Unidade Básica de Saúde</small>
+        </div>
+        <button class="primary-button" type="button" id="viewAppointmentsButton">Visualizar minhas consultas</button>
+        <button class="text-button back-home-button" type="button" data-go="homeScreen">Voltar ao início</button>
+      </div>
+    </section>
+
+    <!-- lista consutlas -->
+    <section class="app-screen inner-screen" id="appointmentsScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <button class="profile-button" type="button" id="appointmentsProfileButton" aria-label="Perfil">●</button>
+      </header>
+      <div class="page-heading compact-heading">
+        <p class="eyebrow">ACOMPANHAMENTO</p>
+        <h1>Minhas consultas</h1>
+        <p class="muted">Consulte seus agendamentos e histórico.</p>
+      </div>
+      <div class="appointment-tabs" role="tablist" aria-label="Tipo de consulta">
+        <button class="appointment-tab active" type="button" data-tab="upcoming" role="tab" aria-selected="true">Próximas</button>
+        <button class="appointment-tab" type="button" data-tab="past" role="tab" aria-selected="false">Passadas</button>
+      </div>
+      <div class="appointment-list" id="appointmentList" aria-live="polite"></div>
+      <button class="primary-button new-appointment-button" type="button" id="newAppointmentButton">Agendar nova consulta</button>
+    </section>
+
+    <!-- tela de teleconsulta  -->
+    <section class="app-screen inner-screen" id="teleScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="page-heading">
+        <p class="eyebrow">ATENDIMENTO ON-LINE</p>
+        <h1>Teleconsulta</h1>
+        <p class="muted">Converse com seu médico por vídeo, de onde você estiver.</p>
+      </div>
+
+      <div id="teleNext"></div>
+
+      <section class="schedule-section" aria-labelledby="deviceTitle">
+        <div class="section-heading-row">
+          <h2 id="deviceTitle">Teste seu equipamento</h2>
+          <span class="availability-note">Recomendado antes de cada consulta</span>
+        </div>
+        <div class="device-check">
+          <div class="preview-box">
+            <video id="testVideo" autoplay muted playsinline></video>
+            <div class="preview-placeholder" id="previewPlaceholder">Câmera desligada</div>
+          </div>
+          <ul class="check-list">
+            <li class="check-item" id="checkCamera">
+              <span class="check-dot" aria-hidden="true"></span>
+              <div><strong>Câmera</strong><small>Aguardando teste</small></div>
+            </li>
+            <li class="check-item" id="checkMic">
+              <span class="check-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Microfone</strong><small>Aguardando teste</small>
+                <div class="mic-meter" aria-hidden="true"><span id="micLevel"></span></div>
+              </div>
+            </li>
+            <li class="check-item" id="checkNet">
+              <span class="check-dot" aria-hidden="true"></span>
+              <div><strong>Conexão</strong><small>Aguardando teste</small></div>
+            </li>
+          </ul>
+        </div>
+        <button class="secondary-button test-button" type="button" id="testDevicesButton">Testar câmera, microfone e conexão</button>
+      </section>
+
+      <section class="schedule-section" aria-labelledby="tipsTitle">
+        <div class="section-heading-row"><h2 id="tipsTitle">Para uma boa consulta</h2></div>
+        <div class="tips-grid">
+          <div class="tip-card"><strong>Escolha um lugar calmo</strong><small>Com boa iluminação e o rosto bem visível na tela.</small></div>
+          <div class="tip-card"><strong>Separe seus documentos</strong><small>Exames recentes, receitas e a lista dos medicamentos que você usa.</small></div>
+          <div class="tip-card"><strong>Entre alguns minutos antes</strong><small>A sala de espera abre 10 minutos antes do horário marcado.</small></div>
+        </div>
+      </section>
+
+      <section class="schedule-section" aria-labelledby="teleHistoryTitle">
+        <div class="section-heading-row"><h2 id="teleHistoryTitle">Teleconsultas realizadas</h2></div>
+        <div class="appointment-list" id="teleHistory"></div>
+      </section>
+
+      <button class="primary-button new-appointment-button" type="button" id="newTeleButton">Agendar teleconsulta</button>
+    </section>
+
+    <!--teleconsulta simulada -->
+    <section class="call-screen" id="callScreen">
+      <div class="call-stage">
+        <div class="remote-view">
+          <div class="remote-avatar" id="remoteAvatar" aria-hidden="true">B</div>
+          <strong id="remoteName">Dra. Beltrana</strong>
+          <span id="remoteStatus">Aguardando você entrar</span>
+        </div>
+        <div class="self-view">
+          <video id="callVideo" autoplay muted playsinline></video>
+          <span class="self-label" id="selfLabel">Você</span>
+        </div>
+        <div class="call-timer" id="callTimer" hidden>00:00</div>
+        <button class="call-back" type="button" id="leaveWaitingButton" aria-label="Sair da sala de espera">←</button>
+      </div>
+      <div class="call-bottom">
+        <div class="waiting-panel" id="waitingPanel">
+          <h1>Sala de espera</h1>
+          <p id="waitingInfo">Confira sua imagem e seu som. Quando estiver pronto, entre na consulta.</p>
+          <div class="call-controls">
+            <button class="call-control" type="button" id="waitMicBtn" aria-pressed="false"><span>Microfone</span></button>
+            <button class="call-control" type="button" id="waitCamBtn" aria-pressed="false"><span>Câmera</span></button>
+          </div>
+          <button class="primary-button" type="button" id="joinCallButton">Entrar na consulta</button>
+          <p class="demo-note">Demonstração: nenhuma chamada real é realizada.</p>
+        </div>
+        <div class="live-panel" id="livePanel">
+          <div class="call-controls">
+            <button class="call-control" type="button" id="liveMicBtn" aria-pressed="false"><span>Microfone</span></button>
+            <button class="call-control" type="button" id="liveCamBtn" aria-pressed="false"><span>Câmera</span></button>
+            <button class="call-control end" type="button" id="endCallButton"><span>Encerrar</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- tela de exames -->
+    <section class="app-screen inner-screen" id="examsScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="page-heading compact-heading">
+        <p class="eyebrow">ACOMPANHAMENTO</p>
+        <h1>Meus exames</h1>
+        <p class="muted">Acompanhe os exames marcados e consulte seus resultados.</p>
+      </div>
+      <div class="exam-summary" id="examSummary"></div>
+      <div class="appointment-tabs" role="tablist" aria-label="Situação dos exames">
+        <button class="exam-tab appointment-tab active" type="button" data-exam-tab="scheduled" role="tab" aria-selected="true">Agendados</button>
+        <button class="exam-tab appointment-tab" type="button" data-exam-tab="done" role="tab" aria-selected="false">Realizados</button>
+      </div>
+      <div class="appointment-list" id="examList" aria-live="polite"></div>
+      <p class="footer-note">Dados demonstrativos. Em caso de dúvida sobre resultados, converse com seu médico.</p>
+    </section>
+
+    <!-- telad de receitas -->
+    <section class="app-screen inner-screen" id="recipesScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="page-heading compact-heading">
+        <p class="eyebrow">DOCUMENTOS DE SAÚDE</p><h1>Receitas médicas</h1>
+        <p class="muted">Consulte suas prescrições, orientações e prazos de validade.</p>
+      </div>
+      <div class="feature-banner"><div class="feature-icon">▤</div><div><strong>Suas prescrições em um só lugar</strong><p>Tenha fácil acesso às receitas emitidas durante seus atendimentos.</p></div></div>
+      <div class="content-toolbar"><h2>Minhas receitas</h2><span class="availability-note">Registros demonstrativos</span></div>
+      <div class="record-list" id="recipeList" aria-live="polite"></div>
+      <p class="footer-note">Demonstração front-end: os documentos exibidos são fictícios e não têm validade médica.</p>
+    </section>
+
+    <!-- tela de vacinas -->
+    <section class="app-screen inner-screen" id="vaccinesScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="page-heading compact-heading">
+        <p class="eyebrow">PREVENÇÃO E CUIDADO</p><h1>Minhas vacinas</h1>
+        <p class="muted">Acompanhe seu histórico de vacinação e as próximas doses.</p>
+      </div>
+      <div class="vaccine-overview" id="vaccineOverview"></div>
+      <div class="content-toolbar"><h2>Carteira de vacinação</h2><span class="availability-note">Histórico demonstrativo</span></div>
+      <div class="appointment-tabs" role="tablist" aria-label="Situação das vacinas">
+        <button class="vaccine-tab appointment-tab active" type="button" data-vaccine-tab="all" role="tab" aria-selected="true">Todas</button>
+        <button class="vaccine-tab appointment-tab" type="button" data-vaccine-tab="pending" role="tab" aria-selected="false">Próximas doses</button>
+        <button class="vaccine-tab appointment-tab" type="button" data-vaccine-tab="done" role="tab" aria-selected="false">Aplicadas</button>
+      </div>
+      <div class="record-list" id="vaccineList" aria-live="polite"></div>
+      <div class="info-note"><strong>Importante</strong><p>Confira sempre sua caderneta oficial e as orientações da unidade de saúde. O calendário pode variar conforme idade, histórico e condições individuais.</p></div>
+      <p class="footer-note">Dados fictícios para demonstração da interface.</p>
+    </section>
+
+    <!-- tela de medicamentos -->
+    <section class="app-screen inner-screen" id="medicationsScreen">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-go="homeScreen" aria-label="Voltar ao início">←</button>
+        <div class="topbar-brand"><img src="logo-icon.png" alt=""><span>ACOMPANHA<strong>SUS</strong></span></div>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="page-heading compact-heading">
+        <p class="eyebrow">CUIDADO CONTÍNUO</p><h1>Medicamentos</h1>
+        <p class="muted">Organize seus tratamentos e acompanhe os horários de uso.</p>
+      </div>
+      <div class="medication-summary" id="medicationSummary"></div>
+      <section class="schedule-section medication-form-section">
+        <div class="section-heading-row"><h2>Adicionar medicamento</h2><span class="availability-note">Salvo somente neste navegador</span></div>
+        <form id="medicationForm" class="medication-form">
+          <label for="medName">Nome do medicamento</label><input id="medName" name="name" placeholder="Ex.: Medicamento de demonstração" required maxlength="70">
+          <div class="form-two-col"><div><label for="medDose">Dosagem / apresentação</label><input id="medDose" name="dose" placeholder="Ex.: 1 comprimido" required maxlength="50"></div><div><label for="medFrequency">Frequência</label><select id="medFrequency" name="frequency"><option>1 vez ao dia</option><option>2 vezes ao dia</option><option>3 vezes ao dia</option><option>Conforme orientação médica</option></select></div></div>
+          <label for="medNotes">Observações (opcional)</label><input id="medNotes" name="notes" placeholder="Ex.: após uma refeição" maxlength="100">
+          <button class="primary-button" type="submit">Adicionar à minha lista</button>
+        </form>
+      </section>
+      <div class="content-toolbar"><h2>Meu tratamento</h2><span class="availability-note">Marque quando tomar</span></div>
+      <div class="record-list" id="medicationList" aria-live="polite"></div>
+      <div class="info-note"><strong>Use com segurança</strong><p>Não altere doses, horários ou interrompa um tratamento sem orientação de um profissional de saúde. Esta lista é apenas um organizador demonstrativo e não envia lembretes.</p></div>
+      <p class="footer-note">Dados demonstrativos armazenados localmente neste navegador.</p>
+    </section>
+
+    <!-- formulário da área profissional -->
+    <div class="modal" id="proModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+        <div class="modal-head">
+          <div><h2 id="proModalTitle"></h2><p id="proModalHint">Salvo somente neste navegador.</p></div>
+          <button class="icon-button" type="button" id="proModalClose" aria-label="Fechar">×</button>
+        </div>
+        <form class="medication-form" id="proForm"></form>
+      </div>
+    </div>
+
+    <!-- detalhe do resultado -->
+    <div class="modal" id="examModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle"></h2>
+            <p id="modalMeta"></p>
+          </div>
+          <button class="icon-button" type="button" id="modalClose" aria-label="Fechar">×</button>
+        </div>
+        <div id="modalBody"></div>
+        <button class="primary-button" type="button" id="modalDownload">Baixar resultado (PDF)</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
